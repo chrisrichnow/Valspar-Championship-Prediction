@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valspar Championship 2026 — Top 5 Predictions</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #060d07;
+      --bg-card:      #0b1a0c;
+      --bg-card-h:    #101f11;
+      --gold:         #c9a84c;
+      --gold-light:   #dfc072;
+      --gold-dim:     rgba(201,168,76,0.10);
+      --gold-border:  rgba(201,168,76,0.22);
+      --white:        #f0ece4;
+      --gray:         #6a7a65;
+      --gray-lt:      #9fad99;
+      --snake-bg:     #130900;
+      --snake-border: rgba(201,90,20,0.35);
+      --snake-accent: #c8703a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Subtle radial glow at top */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 40% at 50% -5%, rgba(18,55,20,0.45) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 28px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 72px 0 52px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: rise 0.7s 0.05s ease forwards;
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(40px, 8vw, 78px);
+      font-weight: normal;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      opacity: 0;
+      animation: rise 0.7s 0.15s ease forwards;
+    }
+
+    h1 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 26px auto;
+      opacity: 0;
+      animation: expand 0.6s 0.35s ease forwards;
+    }
+
+    .subtitle {
+      font-family: Georgia, serif;
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-weight: normal;
+      letter-spacing: 0.06em;
+      color: var(--gray-lt);
+      opacity: 0;
+      animation: rise 0.7s 0.25s ease forwards;
+    }
+
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 7px 18px;
+      border: 1px solid var(--gold-border);
+      border-radius: 2px;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      color: var(--gray-lt);
+      opacity: 0;
+      animation: rise 0.7s 0.4s ease forwards;
+    }
+
+    .course-pill span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* ── COURSE STRIP ── */
+    .course-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: rise 0.6s 0.5s ease forwards;
+    }
+
+    @media (max-width: 580px) {
+      .course-strip { grid-template-columns: 1fr; }
+    }
+
+    .cs-left {
+      background: var(--bg-card);
+      padding: 24px 28px;
+      border-right: 1px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (max-width: 580px) {
+      .cs-left { border-right: none; border-bottom: 1px solid var(--gold-border); }
+    }
+
+    .cs-right {
+      background: var(--bg-card);
+      padding: 24px 28px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 28px;
+    }
+
+    .stat { text-align: left; }
+
+    .stat-n {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-l {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 3px;
+    }
+
+    .wins-label {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+
+    .win-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .win-tag {
+      font-size: 11px;
+      color: var(--gold);
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      letter-spacing: 0.02em;
+    }
+
+    .champs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .champ-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--gray-lt);
+    }
+
+    .champ-yr {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      width: 36px;
+      flex-shrink: 0;
+    }
+
+    .champ-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-border);
+      flex-shrink: 0;
+    }
+
+    /* ── SNAKE PIT ── */
+    .snake-pit {
+      background: var(--snake-bg);
+      border: 1px solid var(--snake-border);
+      border-radius: 4px;
+      padding: 18px 28px;
+      margin-bottom: 44px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: rise 0.6s 0.6s ease forwards;
+    }
+
+    .snake-pit::after {
+      content: '16·17·18';
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: Georgia, serif;
+      font-size: 52px;
+      color: rgba(201,90,20,0.07);
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .snake-tag {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--snake-accent);
+      margin-bottom: 5px;
+    }
+
+    .snake-body {
+      font-family: Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--gray-lt);
+      max-width: 560px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: rise 0.6s 0.65s ease forwards;
+    }
+
+    .section-label span {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray);
+      white-space: nowrap;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold-border);
+    }
+
+    /* ── PICKS ── */
+    .picks { display: flex; flex-direction: column; gap: 3px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      padding: 28px 28px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+      opacity: 0;
+    }
+
+    .card:hover {
+      background: var(--bg-card-h);
+      border-color: rgba(201,168,76,0.45);
+      transform: translateX(5px);
+    }
+
+    .card:first-child {
+      border-color: rgba(201,168,76,0.4);
+    }
+
+    .card:first-child::after {
+      content: 'TOP PICK';
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      opacity: 0.55;
+    }
+
+    .card-inner {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 520px) {
+      .card-inner { grid-template-columns: 52px 1fr; gap: 14px; }
+      .card { padding: 20px 18px; }
+    }
+
+    .rank {
+      font-family: Georgia, serif;
+      font-size: 68px;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.14;
+      text-align: center;
+      align-self: center;
+      transition: opacity 0.25s;
+      user-select: none;
+    }
+
+    .card:hover .rank { opacity: 0.28; }
+
+    @media (max-width: 520px) {
+      .rank { font-size: 44px; }
+    }
+
+    .name {
+      font-family: Georgia, serif;
+      font-size: clamp(20px, 3.5vw, 27px);
+      font-weight: normal;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: flex;
+      flex-direction: column;
+      padding: 5px 10px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      border-radius: 2px;
+    }
+
+    .bl {
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 2px;
+    }
+
+    .bv {
+      font-size: 11px;
+      color: var(--gold-light);
+    }
+
+    .reasoning {
+      font-size: 13.5px;
+      color: var(--gray-lt);
+      line-height: 1.72;
+      margin-bottom: 18px;
+    }
+
+    .conf-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .conf-lbl {
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray);
+      width: 76px;
+      flex-shrink: 0;
+    }
+
+    .conf-track {
+      flex: 1;
+      height: 2px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .conf-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 1px;
+      width: 0%;
+      transition: width 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .conf-pct {
+      font-size: 11px;
+      color: var(--gold);
+      width: 32px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 52px;
+      padding: 28px 0 60px;
+      border-top: 1px solid var(--gold-border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: start;
+      opacity: 0;
+      animation: rise 0.6s 1.4s ease forwards;
+    }
+
+    @media (max-width: 520px) {
+      footer { grid-template-columns: 1fr; }
+    }
+
+    .fn {
+      font-size: 11px;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    .pw { text-align: right; }
+
+    @media (max-width: 520px) { .pw { text-align: left; } }
+
+    .pw-lbl {
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+
+    .pw-row {
+      font-size: 11px;
+      color: var(--gray-lt);
+      line-height: 2.0;
+    }
+
+    .pw-yr {
+      color: var(--gold);
+      margin-right: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes expand {
+      from { opacity: 0; transform: scaleX(0); }
+      to   { opacity: 1; transform: scaleX(1); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <header>
+    <div class="eyebrow">PGA Tour &nbsp;·&nbsp; March 19–22, 2026</div>
+    <h1>Valspar<br><em>Championship</em></h1>
+    <div class="divider"></div>
+    <p class="subtitle">Top 5 Predictions</p>
+    <div class="course-pill">
+      <span></span>
+      Innisbrook Resort — Copperhead Course &nbsp;·&nbsp; Palm Harbor, FL
+    </div>
+  </header>
+
+  <!-- Course Strip -->
+  <div class="course-strip">
+    <div class="cs-left">
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-n">72</div>
+          <div class="stat-l">Par</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">7,352</div>
+          <div class="stat-l">Yards</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">#7</div>
+          <div class="stat-l">Toughest on Tour</div>
+        </div>
+      </div>
+      <div>
+        <div class="wins-label">What wins here</div>
+        <div class="win-tags">
+          <span class="win-tag">Driving Accuracy</span>
+          <span class="win-tag">Elite Iron Play</span>
+          <span class="win-tag">Mental Toughness</span>
+        </div>
+      </div>
+    </div>
+    <div class="cs-right">
+      <div class="wins-label">Recent Champions</div>
+      <div class="champs-list">
+        <div class="champ-row"><span class="champ-yr">2025</span><span class="champ-dot"></span> Viktor Hovland</div>
+        <div class="champ-row"><span class="champ-yr">2024</span><span class="champ-dot"></span> Peter Malnati</div>
+        <div class="champ-row"><span class="champ-yr">2023</span><span class="champ-dot"></span> Taylor Moore</div>
+        <div class="champ-row"><span class="champ-yr">2022</span><span class="champ-dot"></span> Sam Burns</div>
+        <div class="champ-row"><span class="champ-yr">2021</span><span class="champ-dot"></span> Sam Burns</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Snake Pit -->
+  <div class="snake-pit">
+    <div class="snake-tag">The Snake Pit</div>
+    <div class="snake-body">Holes 16–18 — The tournament is won and lost on this closing stretch.</div>
+  </div>
+
+  <!-- Picks -->
+  <div class="section-label"><span>This Week's Picks</span></div>
+
+  <div class="picks" id="picks">
+
+    <div class="card" data-conf="92" data-delay="0.7">
+      <div class="card-inner">
+        <div class="rank">1</div>
+        <div>
+          <div class="name">Xander Schauffele</div>
+          <div class="badges">
+            <div class="badge"><span class="bl">Course Fit</span><span class="bv">Elite</span></div>
+            <div class="badge"><span class="bl">Recent Form</span><span class="bv">T3 The Players</span></div>
+            <div class="badge"><span class="bl">Past Results</span><span class="bv">No Valspar Win Yet</span></div>
+          </div>
+          <p class="reasoning">The betting favorite for good reason — Schauffele is an elite ball-striker whose game is built for Copperhead's tight, punishing fairways. Coming off a T3 at The Players, he's dialed in heading into this week. As a two-time major champion, he's proven he can close, and this feels like the year he finally checks Valspar off the list.</p>
+          <div class="conf-row">
+            <span class="conf-lbl">Confidence</span>
+            <div class="conf-track"><div class="conf-fill"></div></div>
+            <span class="conf-pct">92%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-conf="78" data-delay="0.82">
+      <div class="card-inner">
+        <div class="rank">2</div>
+        <div>
+          <div class="name">Viktor Hovland</div>
+          <div class="badges">
+            <div class="badge"><span class="bl">Course Fit</span><span class="bv">Proven</span></div>
+            <div class="badge"><span class="bl">Recent Form</span><span class="bv">Solid</span></div>
+            <div class="badge"><span class="bl">Past Results</span><span class="bv">2025 Champion</span></div>
+          </div>
+          <p class="reasoning">Defending champions carry real weight at courses that demand a specific skill set, and Hovland's 2025 Valspar win wasn't a fluke. He navigated the Snake Pit when it mattered most and knows exactly what this course asks for. Until he shows us otherwise, he belongs in every Valspar conversation.</p>
+          <div class="conf-row">
+            <span class="conf-lbl">Confidence</span>
+            <div class="conf-track"><div class="conf-fill"></div></div>
+            <span class="conf-pct">78%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-conf="71" data-delay="0.94">
+      <div class="card-inner">
+        <div class="rank">3</div>
+        <div>
+          <div class="name">Jacob Bridgeman</div>
+          <div class="badges">
+            <div class="badge"><span class="bl">Course Fit</span><span class="bv">Strong</span></div>
+            <div class="badge"><span class="bl">Recent Form</span><span class="bv">FedExCup #1</span></div>
+            <div class="badge"><span class="bl">Past Results</span><span class="bv">Limited History</span></div>
+          </div>
+          <p class="reasoning">Bridgeman is the hottest player on tour right now — FedExCup points leader, a Genesis Invitational win, and a T5 at The Players just last week. He's a precise ball-striker whose game translates well to Copperhead's demands. The only question is whether he can replicate this run at a course he doesn't know as well.</p>
+          <div class="conf-row">
+            <span class="conf-lbl">Confidence</span>
+            <div class="conf-track"><div class="conf-fill"></div></div>
+            <span class="conf-pct">71%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-conf="63" data-delay="1.06">
+      <div class="card-inner">
+        <div class="rank">4</div>
+        <div>
+          <div class="name">Justin Thomas</div>
+          <div class="badges">
+            <div class="badge"><span class="bl">Course Fit</span><span class="bv">Strong</span></div>
+            <div class="badge"><span class="bl">Recent Form</span><span class="bv">Trending Up</span></div>
+            <div class="badge"><span class="bl">Past Results</span><span class="bv">Multiple Top-10s</span></div>
+          </div>
+          <p class="reasoning">Thomas has the iron play and course management to thrive at Innisbrook — Copperhead was practically designed for his style of play. He's been trending in the right direction this season and has enough past experience with the Snake Pit to avoid a late blow-up. A dangerous pick when he's close to his best.</p>
+          <div class="conf-row">
+            <span class="conf-lbl">Confidence</span>
+            <div class="conf-track"><div class="conf-fill"></div></div>
+            <span class="conf-pct">63%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-conf="58" data-delay="1.18">
+      <div class="card-inner">
+        <div class="rank">5</div>
+        <div>
+          <div class="name">Matt Fitzpatrick</div>
+          <div class="badges">
+            <div class="badge"><span class="bl">Course Fit</span><span class="bv">Elite</span></div>
+            <div class="badge"><span class="bl">Recent Form</span><span class="bv">Consistent</span></div>
+            <div class="badge"><span class="bl">Past Results</span><span class="bv">Strong Copperhead Fit</span></div>
+          </div>
+          <p class="reasoning">If you're building the ideal Copperhead player from scratch — accurate off the tee, elite iron play, composed under pressure — you'd end up with something close to Matt Fitzpatrick. He's been consistent this season without a signature result, and a course this demanding could finally give him the spotlight he deserves.</p>
+          <div class="conf-row">
+            <span class="conf-lbl">Confidence</span>
+            <div class="conf-track"><div class="conf-fill"></div></div>
+            <span class="conf-pct">58%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="fn">
+      Predictions based on course fit, FedExCup form data, and historical Valspar results.<br>
+      Data sourced March 18, 2026.
+    </div>
+    <div class="pw">
+      <div class="pw-lbl">Past Champions</div>
+      <div class="pw-row"><span class="pw-yr">2025</span>Viktor Hovland</div>
+      <div class="pw-row"><span class="pw-yr">2024</span>Peter Malnati</div>
+      <div class="pw-row"><span class="pw-yr">2023</span>Taylor Moore</div>
+      <div class="pw-row"><span class="pw-yr">2022</span>Sam Burns</div>
+      <div class="pw-row"><span class="pw-yr">2021</span>Sam Burns</div>
+    </div>
+  </footer>
+
+</div>
+<script>
+  // Staggered card slide-in animations
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    const delay = parseFloat(card.dataset.delay) || 0.7;
+    card.style.animation = `slideIn 0.55s ${delay}s ease forwards`;
+  });
+
+  // Animate confidence bars after each card appears
+  cards.forEach(card => {
+    const pct = parseInt(card.dataset.conf, 10);
+    const fill = card.querySelector('.conf-fill');
+    const delay = parseFloat(card.dataset.delay) || 0.7;
+    setTimeout(() => {
+      fill.style.width = pct + '%';
+    }, (delay + 0.45) * 1000);
+  });
+</script>
+</body>
+</html>
